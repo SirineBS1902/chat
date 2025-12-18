@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatLand 🐾</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff8c42;
+      --secondary: #2f2f2f;
+      --bg: #fffaf5;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--secondary);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ffb347, #ff8c42);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: white;
+      color: var(--primary);
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    section {
+      padding: 70px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    .card span {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 15px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 30px;
+      text-align: center;
+    }
+
+    .stat h2 {
+      font-size: 2.5rem;
+      color: var(--primary);
+    }
+
+    footer {
+      background: #1f1f1f;
+      color: #ccc;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ChatLand 🐱</h1>
+    <p>Le paradis en ligne pour les amoureux des chats</p>
+    <a href="#features" class="btn">Découvrir</a>
+  </header>
+
+  <section id="features">
+    <h2 style="text-align:center; margin-bottom:40px;">Pourquoi ChatLand ?</h2>
+    <div class="features">
+      <div class="card">
+        <span>😻</span>
+        <h3>Chats adorables</h3>
+        <p>Découvrez les races les plus mignonnes et leurs petites habitudes.</p>
+      </div>
+      <div class="card">
+        <span>📸</span>
+        <h3>Photos exclusives</h3>
+        <p>Une galerie remplie de chats trop craquants à partager.</p>
+      </div>
+      <div class="card">
+        <span>💡</span>
+        <h3>Conseils utiles</h3>
+        <p>Alimentation, santé, jeux : tout pour rendre votre chat heureux.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="text-align:center; margin-bottom:40px;">Galerie</h2>
+    <div class="gallery">
+      <img src="https://placekitten.com/400/300" alt="Chat 1">
+      <img src="https://placekitten.com/401/300" alt="Chat 2">
+      <img src="https://placekitten.com/402/300" alt="Chat 3">
+      <img src="https://placekitten.com/403/300" alt="Chat 4">
+    </div>
+  </section>
+
+  <section>
+    <div class="stats">
+      <div class="stat">
+        <h2 class="counter" data-target="1500">0</h2>
+        <p>Photos de chats</p>
+      </div>
+      <div class="stat">
+        <h2 class="counter" data-target="320">0</h2>
+        <p>Articles</p>
+      </div>
+      <div class="stat">
+        <h2 class="counter" data-target="12000">0</h2>
+        <p>Membres heureux</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 ChatLand • Fait avec ❤️ et beaucoup de ronronnements</p>
+  </footer>
+
+  <script>
+    // Animation des compteurs
+    const counters = document.querySelectorAll('.counter');
+
+    counters.forEach(counter => {
+      const updateCounter = () => {
+        const target = +counter.getAttribute('data-target');
+        const current = +counter.innerText;
+        const increment = target / 100;
+
+        if (current < target) {
+          counter.innerText = Math.ceil(current + increment);
+          setTimeout(updateCounter, 30);
+        } else {
+          counter.innerText = target;
+        }
+      };
+      updateCounter();
+    });
+
+    // Scroll fluide
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
